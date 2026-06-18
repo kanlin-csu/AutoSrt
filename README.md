@@ -6,6 +6,17 @@
 
 ![icon](app_icon_preview.png)
 
+## ⬇️ 下載(免安裝,雙擊即用)
+
+到 **[Releases](https://github.com/kanlin-csu/AutoSrt/releases/latest)** 下載並解壓,雙擊 `SubtitleTool.exe`:
+
+| 版本 | 大小 | 適合 |
+|---|---|---|
+| **SubtitleTool-GPU.zip** | ~1.1 GB | 有 NVIDIA 顯卡、要快(免裝 CUDA;無卡自動退回 CPU) |
+| **SubtitleTool-CPU.zip** | ~117 MB | 下載快、沒顯卡(只用 CPU) |
+
+> 第一次轉檔會自動下載模型(約 3 GB,需網路);未簽章 exe 第一次執行請於 SmartScreen 點「其他資訊 → 仍要執行」。
+
 ## 功能
 
 - 🎬 **拖放即用**的桌面 GUI(tkinter),批次處理多檔
