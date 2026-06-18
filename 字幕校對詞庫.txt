@@ -1,0 +1,195 @@
+# ===== 字幕校對詞庫 =====
+# 格式:  錯誤詞=>正確詞       （# 開頭為註解，空白行略過）
+# 由上而下依序套用，請把「長詞」放在「短詞」前面，避免互相干擾。
+# 你可以隨時新增規則,存檔後重新轉檔即可生效。
+
+# ---- 通用:台灣用語 / 繁簡轉換殘留(適用各種影片)----
+賬=>帳
+熒幕=>螢幕
+影象=>影像
+演演算法=>演算法
+擴充套件=>擴展
+分割槽=>分割區
+許可權=>權限
+
+# ---- 資安主題(資安/零信任類影片才啟用,其他主題請刪除本區)----
+# 「零信任」常見誤聽變體
+靈性認識=>零信任
+靈性認=>零信任
+靈性人=>零信任
+您信任=>零信任
+領信任=>零信任
+零星論=>零信任
+明信任=>零信任
+人性認=>零信任
+理應信任=>零信任
+零信證=>零信任
+# 資安/資通 同音字
+治安=>資安
+自安=>資安
+自通=>資通
+直通=>資通
+諮通=>資通
+支通=>資通
+房都=>防毒
+房東=>防毒
+害入=>駭入
+主態=>組態
+中置=>裝置
+# 術語
+謹知原則=>僅知原則
+緊支原則=>僅知原則
+僅次原則=>僅知原則
+為分割=>微分割
+維分段=>微分段
+新人推斷=>信任推斷
+JNIST=>NIST
+
+# ---- 網路攻防 / 滲透測試主題(pentest 類影片才啟用,其他主題請刪除本區)----
+網路工坊=>網路攻防
+滲漏測試=>滲透測試
+戰鬥測試入門=>滲透測試入門
+滲透測試入本=>滲透測試入門
+滲漏=>滲透
+# 封包
+瘋包=>封包
+風報=>封包
+波數=>封包
+風暴=>封包
+# 平台 HITCON ZeroDay
+eCom Little Day=>HITCON ZeroDay
+Hikam Little Day=>HITCON ZeroDay
+Hitcom LittleDate=>HITCON ZeroDay
+抵抗利落隊=>HITCON ZeroDay
+Leader Day=>ZeroDay
+D-Low Day=>ZeroDay
+Lilo Day=>ZeroDay
+Lilote=>ZeroDay
+利落貸=>ZeroDay
+利落隊=>ZeroDay
+利諾隊=>ZeroDay
+# SQL 注入(片語先)
+西關影證詢=>SQL 注入
+西瓜影哲訊=>SQL 注入
+吸光影追訊=>SQL 注入
+吸光insertion=>SQL injection
+C口injection=>SQL injection
+C口Injection=>SQL injection
+C-Coin Injection=>SQL Injection
+C-code Injection=>SQL Injection
+C-COIN INJECTION=>SQL Injection
+C-Coding=>SQL
+吸管injection=>SQL injection
+影證詢=>注入
+影哲訊=>注入
+影追訊=>注入
+# sqlmap 工具
+C口Map=>sqlmap
+C-code map=>sqlmap
+西口Maple=>sqlmap
+西口Map=>sqlmap
+SIGO MAP=>sqlmap
+Sicomap=>sqlmap
+GeoMap=>sqlmap
+SQL Map=>sqlmap
+洗口=>sqlmap
+SIGO=>sqlmap
+SEACO=>sqlmap
+# DB 關鍵字
+買C口=>MySQL
+MSC口=>MSSQL
+買吸口=>MySQL
+免質吸口=>MSSQL
+吸口=>SQL
+西口=>SQL
+C口=>SQL
+吸光=>SQL
+Mexico=>MySQL
+PHP買的=>phpMyAdmin
+PHP要買=>phpMyAdmin
+連線自串=>連線字串
+連線自傳=>連線字串
+原始母=>原始碼
+# xp_cmdshell / WebShell
+XP Compensure=>xp_cmdshell
+XP-Configure=>xp_cmdshell
+XP comment share=>xp_cmdshell
+WebShare=>WebShell
+reverse share=>reverse shell
+# OWASP / 分類
+OASPR=>OWASP
+All WhatsApp Top 10=>OWASP Top 10
+OWASP TAC10=>OWASP Top 10
+OSPATEM=>OWASP
+Vocal SS Control=>Broken Access Control
+全線管控=>存取控制
+# 工具 / 名詞
+MetaSpoiler=>Metasploit
+Bursu=>Burp
+CyberKillChamp=>Cyber Kill Chain
+logu=>rockyou
+指點檔=>字典檔
+fibpang=>Have I Been Pwned
+WarpPriser=>Wappalyzer
+Dockit=>DotGit
+Shuttle=>Shodan
+Shutdown=>Shodan
+SenseSys=>Censys
+Sensease=>Censys
+ROM Transfer=>Zone Transfer
+WPP Scan=>WPScan
+LinkedIn Server=>Linked Server
+ETC PAS WS=>/etc/passwd
+Ninus=>Linux
+日元lfy=>LFI
+re-catch=>reCAPTCHA
+LOOKATCHER=>reCAPTCHA
+Coside Scripting=>Cross-site Scripting
+CKFUNDER=>CKFinder
+CKFounder=>CKFinder
+FCKedit=>FCKeditor
+CKedit=>CKEditor
+CKDIT=>CKEditor
+CKAT=>CKEditor
+買SIM=>買 SIEM
+IEM=>SIEM
+GIGA=>.gitignore
+# 搜尋語法
+木木瀏覽=>目錄瀏覽
+目錄全線瀏覽=>目錄瀏覽
+inUIL=>inurl
+引UIL=>inurl
+intest=>intext
+firetype=>filetype
+indexof=>index of
+ATMIN=>admin
+# 職缺 / 帳密 / 弱密碼
+直缺=>職缺
+知缺=>職缺
+葬密=>帳密
+張命測試=>帳密測試
+落密碼=>弱密碼
+落密=>弱密
+落掃=>弱掃
+# 其他
+POSTER=>POST
+delabase=>database
+評感覺=>憑感覺
+環境變速=>環境變數
+二進會檔=>二進位檔
+防軟體=>防毒軟體
+自串拼接=>字串拼接
+不是嗨客=>不是駭客
+建態網站=>靜態網站
+# 單字全域(務必放最後)
+工坊=>攻防
+全線=>權限
+城市=>程式
+二一=>惡意
+各資=>個資
+自串=>字串
+把擊=>靶機
+WAV=>WAF
+隻=>只
+Hike=>駭客
+嗨客=>駭客

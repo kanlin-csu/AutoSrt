@@ -1,0 +1,18 @@
+自動字幕轉檔校對 (SubtitleTool)
+Copyright 2026 H2C 工作室 (H2C Studio)
+
+本軟體採用 Apache License 2.0 授權,詳見 LICENSE 檔。
+
+------------------------------------------------------------
+本產品包含下列第三方開源元件,各自的授權如下:
+
+- faster-whisper (SYSTRAN)              — MIT License
+- CTranslate2 (OpenNMT / SYSTRAN)       — MIT License
+- OpenAI Whisper 模型權重                — MIT License
+- OpenCC / opencc-python-reimplemented  — Apache License 2.0
+- onnxruntime (Microsoft)               — MIT License
+- PyAV / FFmpeg                          — LGPL / BSD
+- tkinterdnd2 / tkdnd                    — MIT-style License
+- Silero VAD                             — MIT License
+
+上述元件之著作權歸各原作者所有,本產品僅依其授權條款使用。

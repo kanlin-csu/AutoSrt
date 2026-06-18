@@ -1,0 +1,27 @@
+# ===== 影片 / 音檔(不上傳)=====
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.flv
+*.ts
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.wma
+
+# ===== 生成的字幕(不上傳,含 .raw / .long / .original 備份)=====
+*.srt
+
+# ===== 打包產物 / 暫存 =====
+build/
+dist/
+__pycache__/
+*.pyc
+build.log
+selftest_result.txt
+cli_result.txt

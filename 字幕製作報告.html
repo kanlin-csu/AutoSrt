@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字幕製作流程報告 — 教育體系資通安全概論 / 淺談零信任</title>
+<style>
+  :root{
+    --bg:#0f1419; --card:#1a212b; --card2:#222b37; --line:#2d3947;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#4cc9f0; --accent2:#80ffea;
+    --good:#3fb950; --warn:#d29922; --bad:#f85149; --chip:#1f6feb22;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0f1419);color:var(--text);
+    font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif;
+    line-height:1.7;font-size:16px}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 22px 80px}
+  header.top{text-align:center;padding:28px 0 14px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  header.top h1{font-size:30px;margin:0 0 8px;letter-spacing:.5px}
+  header.top .sub{color:var(--muted);font-size:15px}
+  header.top .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  h2{font-size:22px;margin:46px 0 16px;padding-left:13px;border-left:4px solid var(--accent)}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--accent2)}
+  p{margin:10px 0}
+  a{color:var(--accent)}
+  .grid{display:grid;gap:16px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px}
+  .stat .n{font-size:28px;font-weight:700;color:var(--accent)}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+  .box.good{border-left:4px solid var(--good)}
+  .box.warn{border-left:4px solid var(--warn)}
+  .box.bad{border-left:4px solid var(--bad)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--card2);color:var(--accent2);font-weight:600;font-size:13.5px}
+  tr:last-child td{border-bottom:none}
+  code,kbd{font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:13.5px}
+  code{background:#0d1117;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#79c0ff}
+  pre{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;
+    font-size:13px;line-height:1.55}
+  pre code{background:none;border:none;padding:0;color:#c9d1d9}
+  .del{color:var(--bad);text-decoration:line-through;opacity:.85}
+  .ins{color:var(--good);font-weight:600}
+  .chip{display:inline-block;background:var(--chip);border:1px solid #1f6feb55;color:#79c0ff;
+    border-radius:20px;padding:2px 11px;font-size:12.5px;margin:2px 4px 2px 0}
+  ul.tl{list-style:none;padding:0;margin:18px 0;position:relative}
+  ul.tl:before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  ul.tl li{position:relative;padding:0 0 18px 44px}
+  ul.tl li:before{content:"";position:absolute;left:7px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px #0f1419}
+  ul.tl li .t{font-weight:600;color:var(--text)}
+  ul.tl li .d{color:var(--muted);font-size:14px}
+  .muted{color:var(--muted)}
+  footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);
+    font-size:13px;text-align:center}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr}}
+  .tag{font-size:12px;padding:1px 8px;border-radius:6px;font-weight:600}
+  .tag.ok{background:#3fb95022;color:var(--good)}
+  .tag.no{background:#f8514922;color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>🎬 影片字幕製作流程報告</h1>
+  <div class="sub">語音轉文字(STT)+ 依資安主題校正辨識錯誤</div>
+  <div class="meta">處理對象:《教育體系資通安全概論 — 密碼管理+電腦安全自我檢核》、《淺談零信任》　|　日期:2026-06-18　|　平台:Windows 11</div>
+</header>
+
+<!-- ============ 摘要 ============ -->
+<h2>一、成果摘要</h2>
+<div class="grid cards">
+  <div class="card stat"><div class="n">2</div><div class="l">部影片</div></div>
+  <div class="card stat"><div class="n">~5.3 小時</div><div class="l">總音訊長度</div></div>
+  <div class="card stat"><div class="n">6,529</div><div class="l">字幕段數合計</div></div>
+  <div class="card stat"><div class="n">~463</div><div class="l">校正處數</div></div>
+  <div class="card stat"><div class="n">~1.5 小時</div><div class="l">GPU 轉錄耗時</div></div>
+</div>
+
+<div class="box good">
+  <strong>最終產出(<code>H:\VIDEO\</code>)</strong>
+  <table>
+    <tr><th>檔案</th><th>內容</th><th>段數</th></tr>
+    <tr><td><code>教育體系資通安全概論.srt</code></td><td>影片1 字幕(已校正)</td><td>2,995</td></tr>
+    <tr><td><code>淺談零信任.srt</code></td><td>影片2 字幕(已校正)</td><td>3,534</td></tr>
+    <tr><td><code>*.original.srt</code></td><td>校正前原始辨識備份(供逐句比對)</td><td>—</td></tr>
+    <tr><td><code>transcribe.py</code> / <code>correct.py</code></td><td>轉錄腳本 / 校正對照腳本</td><td>—</td></tr>
+  </table>
+</div>
+
+<!-- ============ 流程 ============ -->
+<h2>二、整體流程</h2>
+<ul class="tl">
+  <li><div class="t">① 盤點素材</div><div class="d">以 <code>ffprobe</code> 取得兩部影片長度、檔案大小與音軌規格。</div></li>
+  <li><div class="t">② 偵測可用工具</div><div class="d">確認系統有哪些 STT / 轉檔 / 繁簡轉換工具及 GPU 算力。</div></li>
+  <li><div class="t">③ 撰寫轉錄腳本並試跑</div><div class="d">用 faster-whisper(large-v3)在 GPU 上轉錄,經三輪參數調校解決幻覺問題。</div></li>
+  <li><div class="t">④ 背景批次轉錄兩部影片</div><div class="d">依序轉錄(6GB VRAM 無法同時跑兩個大模型),即時寫出 SRT。</div></li>
+  <li><div class="t">⑤ 通讀逐字稿、盤點辨識錯誤</div><div class="d">完整閱讀 6,529 行,依資安主題彙整同音/術語錯字。</div></li>
+  <li><div class="t">⑥ 建對照表批次校正 + 抽查驗證</div><div class="d">以腳本套用修正,grep 檢查殘留,人工抽查語句通順度。</div></li>
+</ul>
+
+<!-- ============ 環境 ============ -->
+<h2>三、素材與環境偵測</h2>
+<h3>影片規格</h3>
+<table>
+  <tr><th>影片</th><th>長度</th><th>大小</th><th>音軌</th></tr>
+  <tr><td>教育體系資通安全概論</td><td>9,171 秒(約 2 小時 33 分)</td><td>≈ 3.99 GB</td><td>AAC・48 kHz・立體聲</td></tr>
+  <tr><td>淺談零信任</td><td>9,994 秒(約 2 小時 46 分)</td><td>≈ 4.16 GB</td><td>AAC・48 kHz・立體聲</td></tr>
+</table>
+
+<h3>工具偵測結果</h3>
+<table>
+  <tr><th>項目</th><th>狀態</th><th>說明</th></tr>
+  <tr><td>ffmpeg</td><td><span class="tag ok">有</span></td><td>winget 安裝,供解碼用</td></tr>
+  <tr><td>openai-whisper</td><td><span class="tag no">無</span></td><td>原版未安裝</td></tr>
+  <tr><td>faster-whisper 1.2.1</td><td><span class="tag ok">有</span></td><td>Python 3.10;基於 CTranslate2,比原版更快更省記憶體 → <strong>採用</strong></td></tr>
+  <tr><td>OpenCC 0.1.7</td><td><span class="tag ok">有</span></td><td>簡轉繁(<code>s2twp</code>,台灣用語)</td></tr>
+  <tr><td>GPU</td><td><span class="tag ok">有</span></td><td>NVIDIA GTX 1660・6 GB VRAM</td></tr>
+  <tr><td>CTranslate2 CUDA</td><td><span class="tag ok">有</span></td><td>支援 <code>float16 / int8_float16 / int8</code></td></tr>
+</table>
+<div class="box">
+  <strong>關於「我應該有裝 whisper」</strong><br>
+  經查 <code>openai-whisper</code> 確實未安裝,但你裝的 <code>faster-whisper</code> 本身就是 Whisper 的一種實作(用 CTranslate2 加速),且實測能吃 GPU,因此直接採用它,效果更佳。
+</div>
+
+<!-- ============ 轉錄 ============ -->
+<h2>四、轉錄方法與參數調校</h2>
+<p>模型固定為 <strong>large-v3</strong>(中文辨識最準),裝置 <code>cuda</code>,計算型別選 <code>int8</code>。
+之所以不用 <code>float16</code>,是因為 <strong>GTX 16xx 系列在 fp16 有已知的數值問題</strong>(易產生亂碼/空白),改用 int8 最穩定。</p>
+
+<h3>三輪參數迭代(實際踩過的坑)</h3>
+<table>
+  <tr><th>輪次</th><th>關鍵參數</th><th>結果</th></tr>
+  <tr>
+    <td><strong>第 1 輪</strong></td>
+    <td><code>beam_size=5</code>, <code>vad_filter</code>, <code>condition_on_previous_text=True</code></td>
+    <td><span class="tag no">失敗</span> 長段落出現<strong>重複迴圈幻覺</strong>(同一句連續重複數十次)</td>
+  </tr>
+  <tr>
+    <td><strong>第 2 輪</strong></td>
+    <td>加上 <code>max_speech_duration_s=20</code>、<code>condition_on_previous_text=False</code>、<code>repetition_penalty=1.2</code>、<code>no_repeat_ngram_size=3</code>、temperature 回退</td>
+    <td><span class="tag no">失敗</span> 重複消失,但 <code>repetition_penalty</code>+<code>no_repeat_ngram</code> 會懲罰到提示詞裡的字,把「<strong>密碼</strong>」竄改成「密砝/密砭」(字元被改壞)</td>
+  </tr>
+  <tr>
+    <td><strong>第 3 輪(最終)</strong></td>
+    <td>移除上述兩個懲罰參數;保留 <code>max_speech_duration_s=20</code>、<code>condition_on_previous_text=False</code>、<code>compression_ratio_threshold=2.4</code>、temperature 回退</td>
+    <td><span class="tag ok">成功</span> 無重複、無竄改,字幕段落自然斷句;速度約 <strong>3.6× 實時</strong></td>
+  </tr>
+</table>
+
+<div class="box warn">
+  <strong>關鍵心得:</strong>對付長段落重複幻覺,真正有效又安全的是<strong>用 VAD 把段落上限切在 20 秒</strong>(短段落極少迴圈)+ 關閉前文條件 + temperature 回退;
+  而 <code>repetition_penalty</code> / <code>no_repeat_ngram_size</code> 雖能壓重複,卻會誤傷正常字元,不適合搭配 <code>initial_prompt</code> 使用。
+</div>
+
+<h3>最終轉錄參數</h3>
+<pre><code>segments, info = model.transcribe(
+    INFILE,
+    language="zh",
+    beam_size=5,
+    vad_filter=True,
+    vad_parameters=dict(min_silence_duration_ms=500, max_speech_duration_s=20),
+    initial_prompt=PROMPT,                 # 主題提示詞,引導術語辨識
+    condition_on_previous_text=False,
+    compression_ratio_threshold=2.4,
+    temperature=[0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+)
+# 每段文字再經 OpenCC s2twp 轉繁體後寫入 SRT</code></pre>
+
+<h3>主題提示詞(initial_prompt)</h3>
+<div class="twocol">
+  <div class="box"><strong>影片1</strong><br><span class="muted">「以下是關於教育體系資通安全概論的演講,內容包含密碼管理、電腦安全自我檢核、多因子驗證、惡意程式、釣魚郵件、社交工程、個人資料保護、資通安全。」</span></div>
+  <div class="box"><strong>影片2</strong><br><span class="muted">「以下是關於零信任(Zero Trust)資訊安全架構的演講,內容包含身分驗證、最小權限、微分段、持續驗證、多因子驗證、資通安全。」</span></div>
+</div>
+
+<!-- ============ 校正 ============ -->
+<h2>五、依主題校正辨識錯誤</h2>
+<p>轉錄完成後,<strong>完整通讀兩份逐字稿(共 6,529 行)</strong>,以資安主題為脈絡盤點同音字、術語與專有名詞錯誤,
+建立<strong>每部影片各自的對照表</strong>,再以 <code>correct.py</code> 批次套用。校正採「<strong>高信心才改、含糊則保留</strong>」原則,避免引入新錯。</p>
+
+<h3>校正策略</h3>
+<span class="chip">長詞片語先換</span>
+<span class="chip">單字/短詞全域後換</span>
+<span class="chip">分檔字典避免誤傷</span>
+<span class="chip">先備份原檔</span>
+<span class="chip">grep 驗殘留 + 人工抽查</span>
+
+<h3>影片2 最關鍵:「零信任」一詞的還原</h3>
+<p>「零信任」是全片核心詞,卻被辨識成十多種變體,全部還原:</p>
+<p>
+  <span class="del">靈性認</span> <span class="del">靈性認識</span> <span class="del">靈性人</span> <span class="del">您信任</span>
+  <span class="del">領信任</span> <span class="del">零星論</span> <span class="del">明信任</span> <span class="del">人性認</span>
+  <span class="del">理應信任</span> <span class="del">零信證</span> <span class="del">零星人</span>
+  &nbsp;➜&nbsp; <span class="ins">零信任</span>
+</p>
+
+<h3>修正範例(節選)</h3>
+<table>
+  <tr><th>類別</th><th>辨識結果</th><th>校正後</th></tr>
+  <tr><td rowspan="4">系統性同音字</td><td class="del">賬號 / 賬密</td><td class="ins">帳號 / 帳密</td></tr>
+  <tr><td class="del">熒幕保護裝置</td><td class="ins">螢幕保護裝置</td></tr>
+  <tr><td class="del">治安事件 / 自通系統</td><td class="ins">資安事件 / 資通系統</td></tr>
+  <tr><td class="del">房都(房東)軟體</td><td class="ins">防毒軟體</td></tr>
+  <tr><td rowspan="6">資安術語</td><td class="del">最小許可權</td><td class="ins">最小權限</td></tr>
+  <tr><td class="del">為分割 / 維分段</td><td class="ins">微分割 / 微分段</td></tr>
+  <tr><td class="del">謹知 / 緊支原則</td><td class="ins">僅知原則</td></tr>
+  <tr><td class="del">新人推斷</td><td class="ins">信任推斷</td></tr>
+  <tr><td class="del">主態 / 變能管理</td><td class="ins">組態 / 變更管理</td></tr>
+  <tr><td class="del">害入他的智慧家電</td><td class="ins">駭入他的智慧家電</td></tr>
+  <tr><td rowspan="4">英文/縮寫</td><td class="del">JNIST 800-207</td><td class="ins">NIST 800-207</td></tr>
+  <tr><td class="del">用 Synon(單一登入)</td><td class="ins">用 SSO</td></tr>
+  <tr><td class="del">有用 DDR(遮罩監控)</td><td class="ins">有用 DLP</td></tr>
+  <tr><td class="del">開啟 Clone 的畫面</td><td class="ins">開啟 Chrome 的畫面</td></tr>
+  <tr><td rowspan="6">影片1 專有名詞/成語</td><td class="del">非常牽線易懂</td><td class="ins">非常淺顯易懂</td></tr>
+  <tr><td class="del">租販不及備載</td><td class="ins">族繁不及備載</td></tr>
+  <tr><td class="del">為無鬥米折腰</td><td class="ins">為五斗米折腰</td></tr>
+  <tr><td class="del">蒼結 / 五蝦米 / 大義</td><td class="ins">倉頡 / 嘸蝦米 / 大易</td></tr>
+  <tr><td class="del">政府主體基準</td><td class="ins">政府組態基準(GCB)</td></tr>
+  <tr><td class="del">小月 / 小瑤 / 小宇老師</td><td class="ins">小玉老師(講者名)</td></tr>
+</table>
+
+<h3>校正統計</h3>
+<table>
+  <tr><th>檔案</th><th>批次套用</th><th>補充修正</th><th>小計</th></tr>
+  <tr><td>教育體系資通安全概論</td><td>209</td><td>全曲→全取 ×3、清明→親民 ×3</td><td>215</td></tr>
+  <tr><td>淺談零信任</td><td>247</td><td>零星人→零信任 ×1</td><td>248</td></tr>
+  <tr><td colspan="3" style="text-align:right"><strong>合計</strong></td><td><strong>≈ 463</strong></td></tr>
+</table>
+
+<h3>校正腳本核心邏輯</h3>
+<pre><code># 順序:各檔專屬片語 → 兩檔共用全域單字(避免互相干擾)
+def apply(path, file_specific):
+    text = open(path, encoding="utf-8").read()
+    shutil.copyfile(path, backup)          # 先備份原檔
+    for a, b in file_specific + GLOBAL:     # 依序字串取代
+        text = text.replace(a, b)
+    open(path, "w", encoding="utf-8").write(text)</code></pre>
+
+<!-- ============ 品保 ============ -->
+<h2>六、品質保證與保留項</h2>
+<div class="box good">
+  <strong>已驗證</strong>
+  <ul>
+    <li>grep 檢查「零信任」變體與系統性錯字<strong>無殘留</strong>。</li>
+    <li>確認未過度修正:<code>自然而然</code>、<code>自然人憑證</code> 等正確詞<strong>完整保留</strong>。</li>
+    <li>抽查多段語句通順、SRT 時間碼格式未受影響。</li>
+  </ul>
+</div>
+<div class="box warn">
+  <strong>保守保留(未強改,以免改錯)</strong>
+  <ul>
+    <li>注音逐字拼讀段落、個別含糊口誤。</li>
+    <li>少數無法確定的英文專有名詞與數字(如「715 年」等)。</li>
+    <li>第 1 段時間碼較長(約 24 秒)係開頭連續講話無停頓,屬正常。</li>
+  </ul>
+</div>
+
+<!-- ============ 工具清單 ============ -->
+<h2>七、使用工具一覽</h2>
+<table>
+  <tr><th>工具</th><th>用途</th></tr>
+  <tr><td><code>ffprobe / ffmpeg</code></td><td>讀取影片規格、音訊解碼</td></tr>
+  <tr><td><code>faster-whisper (large-v3)</code></td><td>GPU 語音轉文字</td></tr>
+  <tr><td><code>CTranslate2 (CUDA, int8)</code></td><td>模型推論後端</td></tr>
+  <tr><td><code>OpenCC (s2twp)</code></td><td>簡體 → 繁體台灣用語</td></tr>
+  <tr><td><code>Python 自訂腳本</code></td><td><code>transcribe.py</code> 轉錄、<code>correct.py</code> 批次校正</td></tr>
+  <tr><td><code>背景工作 + grep</code></td><td>長任務背景執行、殘留錯字檢查</td></tr>
+</table>
+
+<footer>
+  本報告由 Claude Code 自動整理 ・ 2026-06-18<br>
+  原始辨識備份保存於 <code>*.original.srt</code>,可隨時逐句比對校正記錄。
+</footer>
+
+</div>
+</body>
+</html>
