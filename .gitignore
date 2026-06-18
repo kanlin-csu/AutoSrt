@@ -22,6 +22,8 @@ build/
 dist/
 __pycache__/
 *.pyc
-build.log
+*.log
+*.zip
+RELEASE_NOTES.md
 selftest_result.txt
 cli_result.txt
